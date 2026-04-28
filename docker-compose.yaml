@@ -1,0 +1,16 @@
+services:
+  fvtt:
+    container_name: FoundryVTT
+    build: container
+    volumes:
+      - "./fvtt:/home/node/fvtt"
+      - "./data:/home/node/fvttdata"
+    ports:
+      - "30000:30000"
+  tunnel:
+    container_name: cloudflared-tunnel
+    image: cloudflare/cloudflared
+    restart: unless-stopped
+    command: tunnel run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
